@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventario — Cognita Ops</title>
+  <link rel="stylesheet" href="inventory.css" />
+  <link rel="icon" href="img/cognitaops.png" />
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script defer src="inventory.js"></script>
+</head>
+<body>
+  <!-- ===== Barra superior ===== -->
+  <header class="topbar">
+    <div class="topbar__left">
+      <a href="index.html" class="icon-btn" aria-label="Volver">&#8249;</a>
+      <span class="topbar__logo">&#128230;</span>
+      <h1 class="topbar__title">Inventory</h1>
+    </div>
+    <div class="topbar__right">
+      <button class="icon-btn icon-btn--boxed" aria-label="Apps">&#128449;&#65039;</button>
+      <button class="icon-btn icon-btn--lock" aria-label="Bloquear">&#128274;</button>
+      <span class="topbar__avatar" aria-hidden="true">DH</span>
+      <span class="topbar__user">Daniel Hidalgo</span>
+      <button class="btn-signout">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- ===== Buscador ===== -->
+  <div class="search-wrap">
+    <div class="search">
+      <span class="search__icon">&#128269;</span>
+      <input id="search" type="text" placeholder="Search items..." autocomplete="off" />
+    </div>
+    <button class="facturas-btn" id="facturasBtn">&#129534; Facturas</button>
+  </div>
+
+  <!-- ===== Pestañas ===== -->
+  <nav class="tabs">
+    <button class="tab tab--active">&#128230; Inventory</button>
+    <button class="tab">&#128203; Unit Materials</button>
+    <button class="tab">&#128220; Dispatch</button>
+    <button class="tab">&#128269; Material Queries</button>
+  </nav>
+
+  <!-- ===== Chips de categoría (se generan con JS) ===== -->
+  <div class="chips" id="chips"></div>
+
+  <!-- ===== Grilla de tarjetas (se genera con JS) ===== -->
+  <main class="grid" id="grid"></main>
+
+  <!-- ===== Botón flotante ===== -->
+  <button class="fab">&#128203; Request Materials</button>
+
+  <!-- ===== Barra inferior ===== -->
+  <footer class="bottomnav">
+    <button class="bottomnav__item" aria-label="Home">&#127968;</button>
+    <button class="bottomnav__item" aria-label="Log">&#128203;</button>
+    <button class="bottomnav__item" aria-label="Dashboard">&#128202;</button>
+    <button class="bottomnav__item" aria-label="Timesheet">&#128336;</button>
+    <button class="bottomnav__item" aria-label="Inventory">&#128230;</button>
+    <button class="bottomnav__item" aria-label="Issues">&#9888;&#65039;</button>
+    <button class="bottomnav__item" aria-label="Settings">&#9881;&#65039;</button>
+  </footer>
+
+  <!-- ===== Modal: lista de facturas ===== -->
+  <div class="modal-overlay" id="facturasModal" hidden>
+    <div class="modal">
+      <div class="modal__head">
+        <h2 class="modal__title">&#129534; Facturas</h2>
+        <div class="modal__head-actions">
+          <button class="btn-primary" id="addFacturaBtn">&#43; Subir factura</button>
+          <button class="modal__close" id="closeFacturas" aria-label="Cerrar">&times;</button>
+        </div>
+      </div>
+      <div class="facturas-list" id="facturasList"></div>
+    </div>
+  </div>
+
+  <!-- ===== Modal: subir factura ===== -->
+  <div class="modal-overlay" id="addFacturaModal" hidden>
+    <div class="modal modal--form">
+      <div class="modal__head">
+        <h2 class="modal__title">Subir factura</h2>
+        <button class="modal__close" id="closeAddFactura" aria-label="Cerrar">&times;</button>
+      </div>
+      <form id="facturaForm" class="factura-form">
+        <label class="field">
+          <span>Foto de la factura <span class="req">*</span></span>
+          <input type="file" id="facturaFoto" accept="image/*" required />
+        </label>
+        <img id="facturaPreview" class="factura-preview" alt="Vista previa" hidden />
+        <div class="ocr-box">
+          <button type="button" class="btn-ghost" id="ocrBtn" disabled>&#128065;&#65039; Leer texto de la factura (OCR)</button>
+          <div class="ocr-status" id="ocrStatus" hidden></div>
+        </div>
+        <label class="field" id="ocrTextField" hidden>
+          <span>Texto detectado (edítalo si hace falta)</span>
+          <textarea id="ocrText" rows="4" placeholder="Aquí aparecerá el texto leído de la factura..."></textarea>
+        </label>
+        <label class="field">
+          <span>Número de factura</span>
+          <input type="text" id="facturaNumero" placeholder="Ej. F-001234" />
+        </label>
+        <label class="field">
+          <span>Proveedor</span>
+          <input type="text" id="facturaProveedor" placeholder="Nombre del proveedor" />
+        </label>
+        <label class="field">
+          <span>Monto</span>
+          <input type="text" id="facturaMonto" placeholder="Ej. $1,250.00" />
+        </label>
+        <label class="field">
+          <span>Especificaciones / Descripción</span>
+          <textarea id="facturaSpecs" rows="3" placeholder="Detalles de la factura..."></textarea>
+        </label>
+        <div class="form__actions">
+          <button type="button" class="btn-ghost" id="cancelFactura">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar factura</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>
